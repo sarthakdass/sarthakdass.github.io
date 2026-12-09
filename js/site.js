@@ -167,5 +167,36 @@
   });
   nav.appendChild(btn);
   sync();
+
+  /* ------------------------------------------------------------------
+     Category boxes (Projects, Math): show one group of cards at a time
+     ------------------------------------------------------------------ */
+  (function () {
+    var tabs = document.querySelectorAll('.cats .cat');
+    if (!tabs.length) return;
+    var panels = document.querySelectorAll('.cat-panel');
+    function show(id, push) {
+      var found = false;
+      Array.prototype.forEach.call(tabs, function (t) { if (t.getAttribute('data-cat') === id) found = true; });
+      if (!found) id = tabs[0].getAttribute('data-cat');
+      Array.prototype.forEach.call(tabs, function (t) {
+        t.setAttribute('aria-selected', t.getAttribute('data-cat') === id ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(panels, function (p) { p.hidden = p.id !== 'panel-' + id; });
+      if (push && window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+    }
+    Array.prototype.forEach.call(tabs, function (t, k) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-cat'), true); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = tabs[(k + d + tabs.length) % tabs.length];
+        n.focus(); show(n.getAttribute('data-cat'), true);
+      });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+    show(location.hash.slice(1), false);
+  })();
 })();
 

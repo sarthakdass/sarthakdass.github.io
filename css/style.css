@@ -858,3 +858,45 @@ html[data-theme="dark"] .theme-toggle .ic-moon { display: none; }
 .nav .theme-toggle { margin-bottom: 6px; }
 
 
+
+
+/* ---------- Category selector (Projects, Math): one segmented bar ---------- */
+.cats { display: none; }
+.cats-on .cats {
+  display: flex;
+  gap: 0;
+  padding: 4px;
+  margin: 0 0 var(--head-before);
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 999px;
+}
+.cat {
+  flex: 1 1 0;
+  min-width: 0;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+.cat__name { font-size: 1.05rem; font-weight: 700; letter-spacing: var(--track); line-height: 1.2; }
+.cat__count { display: none; }
+.cat:hover { background: rgba(143, 155, 255, 0.18); }
+.cat:focus-visible { outline: 2px solid var(--lilac-ink); outline-offset: 2px; }
+.cat[aria-selected="true"] { background: var(--lilac); color: #000; }
+html[data-theme="dark"] .cat { color: #fff; }
+html[data-theme="dark"] .cat[aria-selected="true"] { color: #000; }
+.cat { color: #000; }
+.cats-on .cat-panel[hidden] { display: none; }
+.cats-on .cat-panel > .block__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@media (max-width: 600px) {
+  .cat { padding: 9px 4px; }
+  .cat__name { font-size: 0.82rem; }
+}

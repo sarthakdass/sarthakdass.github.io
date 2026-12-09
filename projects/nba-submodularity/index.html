@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eceff4">
+<meta name="description" content="A team&#x27;s value V is submodular if adding a player helps a weaker group at least as much as it helps a stronger one:">
+<title>Do superteams really work? An NBA test of submodularity — Sarthak Dassarma</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('sd-theme')==='dark')d.setAttribute('data-theme','dark');}catch(e){}setTimeout(function(){if(!window.__sd){d.classList.remove('js');}},4000);})();</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/writing.css">
+<link rel="alternate" type="application/rss+xml" title="Sarthak Dassarma: Writing" href="../../writing/feed.xml">
+<script src="../../js/site.js" defer></script>
+</head>
+<body class="post-page">
+
+
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="../../" aria-label="Sarthak Dassarma, home">
+      <svg class="brand__mark" viewBox="92.83 80.00 50.00 75.83" aria-hidden="true" focusable="false"><defs><clipPath id="brand-dclip"><path d="M107.6,154.3C106.5,154.3 106.3,154.0 107.1,153.4C108.7,152.1 109.0,151.5 109.0,149.4C109.0,147.6 109.1,147.5 110.7,147.8C112.6,148.1 112.6,148.0 112.7,149.8C112.8,151.6 112.9,151.9 113.6,152.4C114.8,153.3 119.8,153.3 121.6,152.4C122.0,152.2 122.6,152.0 123.0,151.9C123.3,151.8 123.9,151.6 124.2,151.3C124.6,151.1 125.4,150.6 125.9,150.3C126.9,149.7 130.6,146.0 131.1,145.2C131.2,145.0 131.4,144.8 131.4,144.8C131.5,144.8 131.7,144.4 131.9,144.0C132.1,143.5 132.4,143.1 132.5,143.0C132.9,142.8 135.1,137.7 135.1,137.0C135.1,136.9 135.3,136.5 135.4,136.1C135.9,135.0 136.8,131.0 137.0,128.9C137.4,124.8 137.1,116.4 136.5,114.5C136.4,114.1 136.2,113.2 136.1,112.6C136.0,111.5 135.2,108.8 134.6,107.4C134.4,106.9 134.1,106.1 134.0,105.6C133.7,104.7 133.1,103.5 132.5,102.7C132.3,102.4 132.1,102.0 132.0,101.8C132.0,101.6 131.7,101.1 131.4,100.8C131.2,100.5 131.0,100.2 131.0,100.1C131.0,99.6 127.7,96.3 126.8,95.7C125.0,94.7 123.6,94.0 122.8,93.9C122.4,93.8 121.7,93.6 121.4,93.4C120.8,93.1 120.3,93.1 118.0,93.0C114.9,92.9 114.3,93.0 113.5,93.6C112.6,94.4 112.6,94.6 112.6,107.7C112.6,143.5 112.6,142.4 112.3,142.7C111.8,143.3 109.2,142.8 109.0,142.1C109.0,141.9 108.9,131.2 108.9,118.3L108.9,94.9L108.4,94.1C108.1,93.6 107.6,93.1 107.3,92.9C106.1,92.1 106.6,91.3 108.0,91.6C108.5,91.8 109.7,91.8 112.2,91.7C116.2,91.6 121.1,91.8 122.2,92.2C122.6,92.4 123.4,92.6 124.0,92.8C124.6,93.0 125.4,93.2 125.7,93.4C126.1,93.6 126.6,93.8 127.0,93.9C127.3,94.0 127.7,94.3 127.9,94.5C128.1,94.7 128.4,94.9 128.7,95.1C130.1,95.7 134.0,99.2 134.9,100.7C135.1,100.9 135.5,101.6 135.9,102.1C136.9,103.5 139.0,107.6 139.0,108.1C139.0,108.3 139.1,108.6 139.3,108.9C139.5,109.3 139.8,110.0 139.9,110.6C140.0,111.3 140.2,112.0 140.3,112.2C140.7,113.3 141.2,117.1 141.4,120.8C141.5,123.4 141.0,129.1 140.4,130.8C140.2,131.1 140.1,131.9 139.9,132.5C139.8,133.1 139.6,133.8 139.5,134.1C139.3,134.4 139.1,135.1 139.0,135.5C138.9,135.9 138.6,136.6 138.4,137.0C138.1,137.4 138.0,137.8 138.0,138.0C138.0,138.1 137.8,138.5 137.5,138.8C137.3,139.1 137.0,139.6 136.9,139.9C136.8,140.3 136.6,140.7 136.5,140.9C136.3,141.1 136.0,141.5 135.9,141.8C135.4,142.9 133.3,145.7 131.7,147.4C130.4,148.7 127.8,151.0 127.5,151.0C127.4,151.0 127.1,151.1 126.8,151.3C126.3,151.8 123.7,153.1 123.3,153.1C123.2,153.1 122.8,153.3 122.5,153.4C121.2,154.1 119.2,154.3 113.7,154.4C110.9,154.4 108.1,154.4 107.6,154.3Z"/></clipPath><filter id="brand-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.7"/></filter></defs><path fill="currentColor" stroke="currentColor" stroke-width="0.45" stroke-linejoin="round" fill-rule="evenodd" d="M107.6,154.3C106.5,154.3 106.3,154.0 107.1,153.4C108.7,152.1 109.0,151.5 109.0,149.4C109.0,147.6 109.1,147.5 110.7,147.8C112.6,148.1 112.6,148.0 112.7,149.8C112.8,151.6 112.9,151.9 113.6,152.4C114.8,153.3 119.8,153.3 121.6,152.4C122.0,152.2 122.6,152.0 123.0,151.9C123.3,151.8 123.9,151.6 124.2,151.3C124.6,151.1 125.4,150.6 125.9,150.3C126.9,149.7 130.6,146.0 131.1,145.2C131.2,145.0 131.4,144.8 131.4,144.8C131.5,144.8 131.7,144.4 131.9,144.0C132.1,143.5 132.4,143.1 132.5,143.0C132.9,142.8 135.1,137.7 135.1,137.0C135.1,136.9 135.3,136.5 135.4,136.1C135.9,135.0 136.8,131.0 137.0,128.9C137.4,124.8 137.1,116.4 136.5,114.5C136.4,114.1 136.2,113.2 136.1,112.6C136.0,111.5 135.2,108.8 134.6,107.4C134.4,106.9 134.1,106.1 134.0,105.6C133.7,104.7 133.1,103.5 132.5,102.7C132.3,102.4 132.1,102.0 132.0,101.8C132.0,101.6 131.7,101.1 131.4,100.8C131.2,100.5 131.0,100.2 131.0,100.1C131.0,99.6 127.7,96.3 126.8,95.7C125.0,94.7 123.6,94.0 122.8,93.9C122.4,93.8 121.7,93.6 121.4,93.4C120.8,93.1 120.3,93.1 118.0,93.0C114.9,92.9 114.3,93.0 113.5,93.6C112.6,94.4 112.6,94.6 112.6,107.7C112.6,143.5 112.6,142.4 112.3,142.7C111.8,143.3 109.2,142.8 109.0,142.1C109.0,141.9 108.9,131.2 108.9,118.3L108.9,94.9L108.4,94.1C108.1,93.6 107.6,93.1 107.3,92.9C106.1,92.1 106.6,91.3 108.0,91.6C108.5,91.8 109.7,91.8 112.2,91.7C116.2,91.6 121.1,91.8 122.2,92.2C122.6,92.4 123.4,92.6 124.0,92.8C124.6,93.0 125.4,93.2 125.7,93.4C126.1,93.6 126.6,93.8 127.0,93.9C127.3,94.0 127.7,94.3 127.9,94.5C128.1,94.7 128.4,94.9 128.7,95.1C130.1,95.7 134.0,99.2 134.9,100.7C135.1,100.9 135.5,101.6 135.9,102.1C136.9,103.5 139.0,107.6 139.0,108.1C139.0,108.3 139.1,108.6 139.3,108.9C139.5,109.3 139.8,110.0 139.9,110.6C140.0,111.3 140.2,112.0 140.3,112.2C140.7,113.3 141.2,117.1 141.4,120.8C141.5,123.4 141.0,129.1 140.4,130.8C140.2,131.1 140.1,131.9 139.9,132.5C139.8,133.1 139.6,133.8 139.5,134.1C139.3,134.4 139.1,135.1 139.0,135.5C138.9,135.9 138.6,136.6 138.4,137.0C138.1,137.4 138.0,137.8 138.0,138.0C138.0,138.1 137.8,138.5 137.5,138.8C137.3,139.1 137.0,139.6 136.9,139.9C136.8,140.3 136.6,140.7 136.5,140.9C136.3,141.1 136.0,141.5 135.9,141.8C135.4,142.9 133.3,145.7 131.7,147.4C130.4,148.7 127.8,151.0 127.5,151.0C127.4,151.0 127.1,151.1 126.8,151.3C126.3,151.8 123.7,153.1 123.3,153.1C123.2,153.1 122.8,153.3 122.5,153.4C121.2,154.1 119.2,154.3 113.7,154.4C110.9,154.4 108.1,154.4 107.6,154.3Z"/><g clip-path="url(#brand-dclip)"><g class="brand__shade"><path fill="#000" fill-rule="evenodd" filter="url(#brand-soft)" d="M110.1,145.9C109.3,145.8 108.5,145.7 108.2,145.5C107.9,145.3 107.3,145.1 106.8,145.0C106.2,144.9 105.7,144.7 105.6,144.5C105.5,144.4 105.1,144.2 104.8,144.1C104.1,143.9 102.6,143.1 102.0,142.5C101.9,142.3 101.4,142.0 101.1,141.9C100.7,141.7 99.6,140.7 98.6,139.6C97.5,138.5 96.6,137.6 96.5,137.6C96.1,137.6 95.9,138.1 95.8,139.4C95.7,140.1 95.4,141.2 95.2,141.7C95.0,142.3 94.8,143.0 94.8,143.2C94.8,143.4 94.7,143.7 94.6,143.7C94.5,143.8 94.4,142.8 94.5,139.7C94.5,137.4 94.5,135.2 94.4,134.8C94.1,132.9 95.1,132.3 96.0,133.9C97.0,135.9 99.7,139.1 101.5,140.4C104.3,142.4 104.9,142.8 105.0,142.8C105.1,142.8 105.7,143.0 106.2,143.3C108.7,144.5 110.5,144.9 113.4,144.9C115.5,144.9 116.2,144.8 116.8,144.6C117.2,144.4 118.0,144.2 118.5,144.0C119.1,143.9 119.9,143.6 120.3,143.3C120.7,143.0 121.1,142.8 121.2,142.8C121.6,142.8 125.0,139.6 125.0,139.2C125.0,139.1 125.1,138.9 125.3,138.7C125.5,138.5 125.7,138.1 125.9,137.6C126.1,137.2 126.3,136.6 126.5,136.3C126.7,136.0 126.9,134.9 127.1,133.5C127.7,129.6 127.1,126.5 125.2,123.8C124.6,123.0 122.2,120.5 121.7,120.2C121.4,120.0 120.9,119.6 120.5,119.3C120.1,119.0 119.7,118.8 119.6,118.8C119.4,118.8 119.2,118.6 119.0,118.5C118.9,118.3 118.6,118.1 118.4,118.0C118.2,118.0 117.7,117.7 117.4,117.5C117.0,117.2 116.4,116.9 116.1,116.7C115.7,116.5 115.2,116.2 114.9,115.9L114.3,115.4L114.4,113.5C114.6,110.9 114.5,110.9 118.0,113.0C118.4,113.2 119.0,113.5 119.2,113.7C119.5,113.9 120.1,114.3 120.6,114.6C123.9,116.8 127.5,121.0 128.0,123.4C128.1,123.7 128.3,124.3 128.5,124.7C129.1,126.2 129.3,132.4 128.7,134.6C128.4,135.8 127.8,137.4 127.4,138.0C126.0,140.2 125.5,140.8 124.6,141.7C123.4,142.9 122.6,143.5 121.6,144.0C121.2,144.2 120.6,144.6 120.2,144.8C119.8,145.0 119.4,145.1 119.2,145.1C119.0,145.1 118.6,145.3 118.2,145.5C117.1,146.1 113.4,146.3 110.1,145.9ZM105.3,110.4C104.9,110.1 104.1,109.4 103.5,108.8C102.2,107.7 100.4,105.4 100.0,104.6C99.9,104.3 99.6,103.9 99.5,103.8C99.4,103.6 99.0,102.6 98.6,101.4C97.5,97.6 97.5,93.3 98.7,90.1C101.2,83.7 108.6,80.1 115.4,82.0C116.6,82.4 118.3,83.1 118.8,83.6C119.1,83.8 119.4,84.0 119.5,84.0C119.6,84.0 120.1,84.4 120.6,84.9L121.5,85.9L121.9,85.3C122.8,84.2 123.1,83.9 123.2,84.0C123.2,84.0 123.3,85.1 123.3,86.5C123.4,88.6 123.4,89.0 123.1,89.3C122.8,89.8 122.2,89.5 122.0,88.7C121.6,87.6 117.6,84.0 116.7,84.0C116.6,84.0 116.3,83.8 115.9,83.6C114.6,82.6 108.7,82.5 107.5,83.4C107.2,83.6 106.7,83.8 106.3,83.9C105.9,84.0 105.4,84.3 105.1,84.5C104.9,84.8 104.6,85.0 104.5,85.0C104.1,85.0 101.0,88.4 101.0,88.8C101.0,88.9 100.8,89.4 100.5,89.9C99.5,92.1 99.4,96.8 100.3,98.8C100.6,99.3 100.8,99.9 100.9,100.1C100.9,100.4 101.1,100.7 101.3,100.9C101.5,101.1 101.7,101.5 101.9,101.9C102.4,102.8 104.6,105.1 105.8,105.8C106.4,106.2 106.8,106.6 106.9,106.9C107.1,107.4 107.0,110.7 106.9,111.0C106.7,111.3 106.0,111.1 105.3,110.4Z"/></g></g><g class="brand__s"><path fill="currentColor" stroke="currentColor" stroke-width="0.45" stroke-linejoin="round" fill-rule="evenodd" d="M110.1,145.9C109.3,145.8 108.5,145.7 108.2,145.5C107.9,145.3 107.3,145.1 106.8,145.0C106.2,144.9 105.7,144.7 105.6,144.5C105.5,144.4 105.1,144.2 104.8,144.1C104.1,143.9 102.6,143.1 102.0,142.5C101.9,142.3 101.4,142.0 101.1,141.9C100.7,141.7 99.6,140.7 98.6,139.6C97.5,138.5 96.6,137.6 96.5,137.6C96.1,137.6 95.9,138.1 95.8,139.4C95.7,140.1 95.4,141.2 95.2,141.7C95.0,142.3 94.8,143.0 94.8,143.2C94.8,143.4 94.7,143.7 94.6,143.7C94.5,143.8 94.4,142.8 94.5,139.7C94.5,137.4 94.5,135.2 94.4,134.8C94.1,132.9 95.1,132.3 96.0,133.9C97.0,135.9 99.7,139.1 101.5,140.4C104.3,142.4 104.9,142.8 105.0,142.8C105.1,142.8 105.7,143.0 106.2,143.3C108.7,144.5 110.5,144.9 113.4,144.9C115.5,144.9 116.2,144.8 116.8,144.6C117.2,144.4 118.0,144.2 118.5,144.0C119.1,143.9 119.9,143.6 120.3,143.3C120.7,143.0 121.1,142.8 121.2,142.8C121.6,142.8 125.0,139.6 125.0,139.2C125.0,139.1 125.1,138.9 125.3,138.7C125.5,138.5 125.7,138.1 125.9,137.6C126.1,137.2 126.3,136.6 126.5,136.3C126.7,136.0 126.9,134.9 127.1,133.5C127.7,129.6 127.1,126.5 125.2,123.8C124.6,123.0 122.2,120.5 121.7,120.2C121.4,120.0 120.9,119.6 120.5,119.3C120.1,119.0 119.7,118.8 119.6,118.8C119.4,118.8 119.2,118.6 119.0,118.5C118.9,118.3 118.6,118.1 118.4,118.0C118.2,118.0 117.7,117.7 117.4,117.5C117.0,117.2 116.4,116.9 116.1,116.7C115.7,116.5 115.2,116.2 114.9,115.9L114.3,115.4L114.4,113.5C114.6,110.9 114.5,110.9 118.0,113.0C118.4,113.2 119.0,113.5 119.2,113.7C119.5,113.9 120.1,114.3 120.6,114.6C123.9,116.8 127.5,121.0 128.0,123.4C128.1,123.7 128.3,124.3 128.5,124.7C129.1,126.2 129.3,132.4 128.7,134.6C128.4,135.8 127.8,137.4 127.4,138.0C126.0,140.2 125.5,140.8 124.6,141.7C123.4,142.9 122.6,143.5 121.6,144.0C121.2,144.2 120.6,144.6 120.2,144.8C119.8,145.0 119.4,145.1 119.2,145.1C119.0,145.1 118.6,145.3 118.2,145.5C117.1,146.1 113.4,146.3 110.1,145.9ZM105.3,110.4C104.9,110.1 104.1,109.4 103.5,108.8C102.2,107.7 100.4,105.4 100.0,104.6C99.9,104.3 99.6,103.9 99.5,103.8C99.4,103.6 99.0,102.6 98.6,101.4C97.5,97.6 97.5,93.3 98.7,90.1C101.2,83.7 108.6,80.1 115.4,82.0C116.6,82.4 118.3,83.1 118.8,83.6C119.1,83.8 119.4,84.0 119.5,84.0C119.6,84.0 120.1,84.4 120.6,84.9L121.5,85.9L121.9,85.3C122.8,84.2 123.1,83.9 123.2,84.0C123.2,84.0 123.3,85.1 123.3,86.5C123.4,88.6 123.4,89.0 123.1,89.3C122.8,89.8 122.2,89.5 122.0,88.7C121.6,87.6 117.6,84.0 116.7,84.0C116.6,84.0 116.3,83.8 115.9,83.6C114.6,82.6 108.7,82.5 107.5,83.4C107.2,83.6 106.7,83.8 106.3,83.9C105.9,84.0 105.4,84.3 105.1,84.5C104.9,84.8 104.6,85.0 104.5,85.0C104.1,85.0 101.0,88.4 101.0,88.8C101.0,88.9 100.8,89.4 100.5,89.9C99.5,92.1 99.4,96.8 100.3,98.8C100.6,99.3 100.8,99.9 100.9,100.1C100.9,100.4 101.1,100.7 101.3,100.9C101.5,101.1 101.7,101.5 101.9,101.9C102.4,102.8 104.6,105.1 105.8,105.8C106.4,106.2 106.8,106.6 106.9,106.9C107.1,107.4 107.0,110.7 106.9,111.0C106.7,111.3 106.0,111.1 105.3,110.4Z"/></g></svg>
+      <span class="brand__name">Sarthak Dassarma</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a class="nav-link" href="../../">
+          <span class="nav-link__roll"><span class="nav-link__label">Home</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Home</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="nav-link" href="../../projects/" aria-current="page">
+          <span class="nav-link__roll"><span class="nav-link__label">Projects</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Projects</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="nav-link" href="../../math/">
+          <span class="nav-link__roll"><span class="nav-link__label">Math</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Math</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="nav-link" href="../../interests/">
+          <span class="nav-link__roll"><span class="nav-link__label">Interests</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Interests</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="nav-link" href="../../puzzles/">
+          <span class="nav-link__roll"><span class="nav-link__label">Puzzles</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Puzzles</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+        <li><a class="nav-link" href="../../writing/">
+          <span class="nav-link__roll"><span class="nav-link__label">Writing</span><span class="nav-link__label nav-link__label--dup" aria-hidden="true">Writing</span></span>
+          <span class="nav-link__line" aria-hidden="true"></span>
+        </a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<header class="stage">
+  <div class="wrap wrap--post">
+    <a class="back-link" href="../#sports">&larr; Projects</a>
+    <h1 class="page-title page-title--post reveal"><span class="line"><span>Do superteams really work? An NBA test of submodularity</span></span></h1>
+    <p class="post-meta"><time datetime="2026-09">September 2026</time><a class="wchip wchip--dark" href="../#sports">Sports analytics</a></p>
+  </div>
+</header>
+
+<div class="stack">
+  <div class="sheet">
+    <main class="sheet__content wrap" id="content">
+      <article class="post prose">
+<h2>The question</h2>
+<p>A team's value V is <em>submodular</em> if adding a player helps a weaker group at least as much as it helps a stronger one:</p>
+<p>V(S + x) - V(S) &gt;= V(T + x) - V(T) whenever S is a subset of T.</p>
+<p>In plain terms, each extra good player is worth a bit less than the one before. If that is strong enough, stacking stars runs into a ceiling. If each star is worth a fixed fraction r of the one before, the total can never exceed 1 + r + r^2 + ... = 1 / (1 - r) times the best player.</p>
+<p>This project measures two things for every NBA rotation from 2015-16 through 2025-26:</p>
+<ol>
+<li><strong>What a player scores</strong>, which is his total points.</li>
+<li><strong>What a player actually adds</strong>, which is how much better his team's point margin is with him on the court than with him off it.</li>
+</ol>
+<p>Both are expressed as a share of the team's best player on that same measure, so the best player is always 100%.</p>
+<h2>Data</h2>
+<ul>
+<li><strong>Source:</strong> Basketball-Reference season pages for 2014-15 through 2025-26. These are the team standings and margins, per-game scoring leaders, player totals, and play-by-play on/off numbers. The 2014-15 season is used only as the "previous season" for 2015-16.</li>
+<li><strong>Collection:</strong> The pages were read in a browser and saved to <code>data/bref_YYYY.txt</code>. Each file was checked against a hash of the browser copy, and all 12 seasons matched. In a later re-check against the live pages, every team record and margin and every top-25 scorer list matched for all 12 seasons, and every player row matched for 2015-16, 2019-20, 2022-23 and 2025-26.</li>
+<li><strong>Coverage:</strong> 330 team-seasons from 11 seasons (2015-16 to 2025-26).</li>
+<li><strong>Champions:</strong> CLE 2016, GSW 2017, GSW 2018, TOR 2019, LAL 2020, MIL 2021, GSW 2022, DEN 2023, BOS 2024, OKC 2025, NYK 2026.</li>
+</ul>
+<h2>Definitions</h2>
+<ul>
+<li><strong>Rotation:</strong> A team's top 8 players by minutes, each with at least 500 minutes. The 500-minute bar is scaled down for the shortened 2019-20 and 2020-21 seasons. Only a player's minutes for that team count. Every team-season had at least 8 such players.</li>
+<li><strong>Player-level tests:</strong> The same-star comparison and the two extra checks in Chart 4 use players with at least 1,000 minutes for the team (also scaled down for the short seasons).</li>
+<li><strong>Added value:</strong> On/off net rating, meaning points per 100 possessions with him on court minus with him off. On/off is noisy for players with few minutes, so it is shrunk toward zero by minutes: <code>value = minutes / (minutes + 2500) x on/off</code>. Results using raw on/off are nearly identical.</li>
+<li><strong>Ranking:</strong> Players are ranked 1 to 8 on each measure separately, then averaged across teams.</li>
+<li><strong>Top-25 scorer:</strong> One of the 25 highest scorers in points per game among players who appeared in at least half the schedule. A player who was traded counts for the team he played the most games for.</li>
+<li><strong>Record buckets:</strong> A team is "losing" if its win percentage is below .500. Otherwise its wins are scaled to 82 games and rounded, then placed in 41-44, 45-49, 50-56 or 57+. A team at exactly .500 goes in 41-44.</li>
+</ul>
+<h2>Measured vs. estimated</h2>
+<ul>
+<li><strong>Measured</strong> means a direct average or count from the data. The 95% intervals come from bootstrap resampling: team-seasons for the team-level numbers and players for the player-level tests.</li>
+<li><strong>Estimated</strong> means a number that depends on a model, such as a fitted r, a ceiling 1/(1-r), or a regression slope.</li>
+</ul>
+<p>Every number in <code>output/results.json</code> is filed under <code>measured</code> or <code>estimated</code>.</p>
+<h2>Results</h2>
+<h3>Chart 1: Share of the best player, by rank (measured)</h3>
+<figure><img alt="Share of the best player, by rotation rank" src="chart1_share_of_best_player.png" /><figcaption>Share of the best player, by rotation rank</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Scoring share</th>
+<th>Added-value share</th>
+<th>Gap (percentage points)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>78%</td>
+<td>67%</td>
+<td>11</td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>65%</td>
+<td>43%</td>
+<td>21</td>
+</tr>
+<tr>
+<td>4th</td>
+<td>55%</td>
+<td>23%</td>
+<td>32</td>
+</tr>
+<tr>
+<td>5th</td>
+<td>47%</td>
+<td>1%</td>
+<td>46</td>
+</tr>
+<tr>
+<td>6th</td>
+<td>40%</td>
+<td>-23%</td>
+<td>64</td>
+</tr>
+<tr>
+<td>7th</td>
+<td>33%</td>
+<td>-48%</td>
+<td>81</td>
+</tr>
+<tr>
+<td>8th</td>
+<td>26%</td>
+<td>-83%</td>
+<td>109</td>
+</tr>
+</tbody>
+</table>
+<p>Scoring falls off slowly down the roster. Added value falls off much faster, and the gap widens at every rank. By about the 5th player, the average rotation player adds nothing to the margin, and players below that are net negatives. This is relative to whoever replaces them, which is usually other rotation players.</p>
+<p>Part of this pattern is a statistical artifact. Ranking players by a noisy number pushes the top ranks up and the bottom ranks down. To check, I ranked players in one season and measured their added value the next season on the same team. The shares were 100%, 65%, 42%, 27%, 18%, -3%, 7% and -14%. The fall-off is still steep through the 5th player, so it is real, but the deep negative tail is mostly noise.</p>
+<h3>Chart 2: Teams with two top-25 scorers (measured)</h3>
+<figure><img alt="Teams with two top-25 scorers, by record" src="chart2_two_star_teams_by_record.png" /><figcaption>Teams with two top-25 scorers, by record</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Finish</th>
+<th>Two-star teams (54)</th>
+<th>All teams (330)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Losing record</td>
+<td>15% (8)</td>
+<td>43%</td>
+</tr>
+<tr>
+<td>41-44 wins</td>
+<td>15% (8)</td>
+<td>13%</td>
+</tr>
+<tr>
+<td>45-49 wins</td>
+<td>26% (14)</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>50-56 wins</td>
+<td>28% (15)</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>57+ wins</td>
+<td>17% (9)</td>
+<td>8%</td>
+</tr>
+</tbody>
+</table>
+<p>Teams with two or more top-25 scorers were only 16% of team-seasons, but they won 5 of the 11 titles: CLE 2016, GSW 2017, GSW 2018, LAL 2020 and BOS 2024. All five came from the 57+ bucket. One-star teams won 6 of 163 seasons, and teams with no top-25 scorer won 0 of 113.</p>
+<p><strong>Why the buckets stop at 57+ wins.</strong> The 11 champions in this sample averaged about 57 wins (57.2; 58.5 if the two shortened seasons are scaled to 82 games). That is the level a team has to reach to look like a champion, so it is where the top bucket starts. Having two stars does not make a team an instant contender: only 17% of two-star team-seasons (9 of 54) reached 57+ wins. There is a modest improvement over all teams, of which 8% reached that mark, but no guarantee of a title, since two-star teams won only 5 of the 11.</p>
+<h3>Chart 3: Does a fixed ratio r fit? (estimated)</h3>
+<figure><img alt="Does a fixed ratio r fit?" src="chart3_geometric_fit.png" /><figcaption>Does a fixed ratio r fit?</figcaption></figure>
+<ul>
+<li><strong>Scoring:</strong> A geometric curve fits very well, with r = 0.82 (95% interval 0.82 to 0.83) and R² of 0.98. The implied ceiling is about 5.7 times the best scorer, but this is a ceiling on scoring share, not on winning.</li>
+<li><strong>Added value:</strong> A geometric curve fits poorly over all 8 ranks (r = 0.53, R² of 0.34). A straight line fits almost perfectly, dropping about 25 points of share per rank with R² of 0.99. Over just the top 4, a geometric curve does fit (r = 0.64, interval 0.62 to 0.66), which implies a ceiling of about 2.8 times the best player.</li>
+</ul>
+<p>Added value does not decay toward zero the way a geometric series does. It falls straight through zero and turns negative.</p>
+<h3>Chart 4: Two direct tests of submodularity</h3>
+<figure><img alt="Two direct tests of submodularity" src="chart4_submodularity_tests.png" /><figcaption>Two direct tests of submodularity</figcaption></figure>
+<p><strong>Team level (margins measured, ratio estimated).</strong> The average point margin was -2.9 with no top-25 scorer (113 team-seasons), +1.1 with one (163), and +2.8 with two or more (54). The first star adds about +4.0 points per game and the second adds about +1.7, so the second is worth about 0.44 times the first. The 95% interval is wide, from 0.10 to 0.91. The "no star" group includes many rebuilding and tanking teams, which inflates the first star's apparent gain.</p>
+<p><strong>Same star, with vs. without a co-star (measured).</strong> I took 35 stars who were seen both on a team with another top-25 scorer and on one without. Their added value was 2.0 alone and 2.6 with a co-star, a change of +0.6 (interval -0.1 to +1.5). Their scoring barely moved, at 25.4 points per game either way.</p>
+<p><strong>Two more checks (estimated, not charted):</strong>
+- Across 2,643 player-seasons with player fixed effects, a player's added value does not fall when his current teammates had higher added value the season before. The slope is +0.10, with an interval of -0.02 to +0.22.
+- In 554 player-seasons where a player had just joined a new team, joining a stronger team (by its previous-season margin) did not lower his added value, after controlling for his own previous-season value. The coefficient was -0.01, with an interval of -0.05 to +0.03.</p>
+<h2>Conclusions about the evidence</h2>
+<p><strong>It supports diminishing value at the team level.</strong> Value drops off much faster than scoring as you go down a roster. A team's second star adds less to its margin than its first (about 0.44 times as much, though that estimate is uncertain).</p>
+<p><strong>It does not support diminishing value for the star himself.</strong> The same star adds just as much or more when paired with another star. Players do not lose value when they join better teams or play with better teammates. Within the precision of on/off data, an individual star's contribution looks roughly additive, not submodular.</p>
+<p><strong>It does not support "stars clash" either.</strong> Stars score the same with a co-star as without one, and their added value does not fall.</p>
+<p><strong>Superteams mostly do not fail in this period, but they hardly guarantee a championship.</strong> Two-star teams finished at .500 or better 85% of the time (46 of 54), but also fail to reach 50 wins 56% of the time. These teams also only won 5 of 11 titles. However, it is also possible that the team-level shortfall for the second star is better explained by things around the stars: thinner benches, salary limits, and the fact that a team's margin can only rise so far once it is already good.</p>
+      </article>
+      <div class="divider v" aria-hidden="true"><svg viewBox="0 -1 600 72" role="img" aria-label="Cantor set, six levels" xmlns="http://www.w3.org/2000/svg"><rect class="fc" x="0.00" y="0" width="600.00" height="3.5" rx="1.2"/><rect class="fc" x="0.00" y="12" width="200.00" height="3.5" rx="1.2"/><rect class="fc" x="400.00" y="12" width="200.00" height="3.5" rx="1.2"/><rect class="fc" x="0.00" y="24" width="66.67" height="3.5" rx="1.2"/><rect class="fc" x="133.33" y="24" width="66.67" height="3.5" rx="1.2"/><rect class="fc" x="400.00" y="24" width="66.67" height="3.5" rx="1.2"/><rect class="fc" x="533.33" y="24" width="66.67" height="3.5" rx="1.2"/><rect class="fc" x="0.00" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="44.44" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="133.33" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="177.78" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="400.00" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="444.44" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="533.33" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="577.78" y="36" width="22.22" height="3.5" rx="1.2"/><rect class="fc" x="0.00" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="14.81" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="44.44" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="59.26" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="133.33" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="148.15" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="177.78" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="192.59" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="400.00" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="414.81" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="444.44" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="459.26" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="533.33" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="548.15" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="577.78" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="592.59" y="48" width="7.41" height="3.5" rx="1.2"/><rect class="fc" x="0.00" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="4.94" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="14.81" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="19.75" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="44.44" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="49.38" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="59.26" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="64.20" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="133.33" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="138.27" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="148.15" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="153.09" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="177.78" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="182.72" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="192.59" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="197.53" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="400.00" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="404.94" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="414.81" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="419.75" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="444.44" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="449.38" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="459.26" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="464.20" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="533.33" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="538.27" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="548.15" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="553.09" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="577.78" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="582.72" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="592.59" y="60" width="2.47" height="3.5" rx="1.2"/><rect class="fc" x="597.53" y="60" width="2.47" height="3.5" rx="1.2"/></svg></div>
+    </main>
+    <footer class="footer">
+      <div class="wrap">&copy; 2026 Sarthak Dassarma. Hosted on GitHub Pages.</div>
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>

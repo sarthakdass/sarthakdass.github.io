@@ -63,18 +63,24 @@
 
 <div class="stack">
   <div class="sheet">
+    <script>document.documentElement.className+=" cats-on"</script>
     <main class="sheet__content wrap" id="content">
-      <section class="block" aria-labelledby="coding">
-        <h2 class="block__title block__title--solo" id="coding">Coding portfolio</h2>
+    <div class="cats" role="tablist" aria-label="Project categories" style="--n:3">
+      <button class="cat" type="button" role="tab" id="tab-coding" aria-controls="panel-coding" aria-selected="true" data-cat="coding"><span class="cat__name">Coding portfolio</span><span class="cat__count">3 projects</span></button>
+      <button class="cat" type="button" role="tab" id="tab-sports" aria-controls="panel-sports" aria-selected="false" data-cat="sports"><span class="cat__name">Sports analytics</span><span class="cat__count">5 projects</span></button>
+      <button class="cat" type="button" role="tab" id="tab-visuals" aria-controls="panel-visuals" aria-selected="false" data-cat="visuals"><span class="cat__name">Math visuals</span><span class="cat__count">3 projects</span></button>
+    </div>
+      <section class="block cat-panel" id="panel-coding" role="tabpanel" aria-labelledby="tab-coding">
+        <h2 class="block__title block__title--solo">Coding portfolio</h2>
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">01</span>
-          <h2 class="entry__title">NYC Yellow Taxi Tip Prediction Model</h2>
+          <h2 class="entry__title">NYC yellow taxi tip prediction model</h2>
           <span class="entry__meta">Oct 2026</span>
         </header>
         <div class="entry__main">
         <div class="entry__body">
-          <p>Cleaned 3.5 million raw taxi trip records a month with DuckDB, then trained a C++ mlpack decision tree to predict generous tips. It reaches 75.5% accuracy against a 62.4% baseline, and still holds up on unseen months (+12.7 and +16.6 points).  I benchmarked it against a linear regression, and have also created some interactive maps proving that the trip's location matters far more than its timing.</p>
+          <p>Trained a C++ mlpack decision tree to predict generous tips at 75.5% accuracy against a 62.4% baseline, and still holds up on unseen months (+12.7 and +16.6 points). I benchmarked it against a linear regression, and created some interactive maps proving that the trip’s location matters far more than its timing.</p>
           <ul class="tags"><li>C++</li><li>mlpack</li><li>CMake</li><li>Python</li><li>geopandas</li><li>folium</li></ul>
           <div class="entry__links">
             <a class="btn btn--solid" href="../projects/taxi-tip-prediction.html">Live link <span aria-hidden="true">&rarr;</span></a>
@@ -87,7 +93,7 @@
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">02</span>
-          <h2 class="entry__title">s-arbitrage &amp; Portfolio Allocation</h2>
+          <h2 class="entry__title">statarb &amp; portfolio allocation</h2>
           <span class="entry__meta">Aug 2026</span>
         </header>
         <div class="entry__main">
@@ -104,7 +110,7 @@
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">03</span>
-          <h2 class="entry__title">Discretized Method for Black-Scholes</h2>
+          <h2 class="entry__title">Discretized method for Black-Scholes</h2>
           <span class="entry__meta">May 2025</span>
         </header>
         <div class="entry__main">
@@ -116,17 +122,110 @@
         </div>
       </article>
       </section>
-      <section class="block" aria-labelledby="mathy">
-        <h2 class="block__title block__title--solo" id="mathy">Mathy and Interactive</h2>
+      <section class="block cat-panel" id="panel-sports" role="tabpanel" aria-labelledby="tab-sports">
+        <h2 class="block__title block__title--solo">Sports analytics</h2>
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">01</span>
-          <h2 class="entry__title">Shallow Water Simulation</h2>
+          <h2 class="entry__title">NBA referees and home/away games</h2>
+          <span class="entry__meta">Nov 2026</span>
+        </header>
+        <div class="entry__main">
+        <div class="entry__body">
+          <p>Do referees favor the home team? I modeled the gap in fouls per 100 possessions after controlling for pace, margin, team style, rest and season effects from the last decade. Road teams are called for about a third of a foul more per 100 possessions in the regular season and roughly twice that in the playoffs.</p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>statsmodels</li><li>Matplotlib</li></ul>
+          <div class="entry__links">
+            <a class="btn btn--solid" href="nba-refs/">Writeup <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/sarthakdass/nba-refs" target="_blank" rel="noopener">Source <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <div class="entry__fig v" aria-hidden="true"><svg viewBox="0 0 300 190" role="img" aria-label="Bars comparing the road-team foul gap in the regular season and in the playoffs" xmlns="http://www.w3.org/2000/svg"><path class="s" style="opacity:.5" d="M10,160H290"/><rect class="fl" x="62" y="100.9" width="62" height="59.1" rx="3"/><text x="93.0" y="176" text-anchor="middle">Season</text><text x="93.0" y="95.9" text-anchor="middle">+0.34</text><rect class="fa" x="176" y="40.0" width="62" height="120.0" rx="3"/><text x="207.0" y="176" text-anchor="middle">Playoffs</text><text x="207.0" y="35.0" text-anchor="middle">+0.69</text></svg></div>
+        </div>
+      </article>
+      <article class="entry entry--card" data-reveal>
+        <header class="entry__top">
+          <span class="entry__index" aria-hidden="true">02</span>
+          <h2 class="entry__title">NBA superteams through submodularity</h2>
+          <span class="entry__meta">Sep 2026</span>
+        </header>
+        <div class="entry__main">
+        <div class="entry__body">
+          <p>Does each extra star add less than the one before? I tested every NBA rotation from 2015-16 to 2025-26 using on/off net rating. A second star adds about 0.44 times as much to a team’s margin as the first.</p>
+          <ul class="tags"><li>Python</li><li>NumPy</li><li>pandas</li><li>Matplotlib</li></ul>
+          <div class="entry__links">
+            <a class="btn btn--solid" href="nba-submodularity/">Writeup <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/sarthakdass/nba-submodularity" target="_blank" rel="noopener">Source <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <div class="entry__fig v" aria-hidden="true"><svg viewBox="0 0 300 190" role="img" aria-label="Bars shrinking by a constant ratio: each extra star adds less than the one before" xmlns="http://www.w3.org/2000/svg"><path class="s" style="opacity:.5" d="M10,160H290"/><rect class="fa" x="24" y="40.0" width="52" height="120.0" rx="3"/><text x="50.0" y="176" text-anchor="middle">1st</text><text x="50.0" y="35.0" text-anchor="middle">100%</text><rect class="fl" x="92" y="107.2" width="52" height="52.8" rx="3"/><text x="118.0" y="176" text-anchor="middle">2nd</text><text x="118.0" y="102.2" text-anchor="middle">44%</text><rect class="fl" x="160" y="137.2" width="52" height="22.8" rx="3"/><text x="186.0" y="176" text-anchor="middle">3rd</text><text x="186.0" y="132.2" text-anchor="middle">19%</text><rect class="fl" x="228" y="150.4" width="52" height="9.6" rx="3"/><text x="254.0" y="176" text-anchor="middle">4th</text><text x="254.0" y="145.4" text-anchor="middle">8%</text></svg></div>
+        </div>
+      </article>
+      <article class="entry entry--card" data-reveal>
+        <header class="entry__top">
+          <span class="entry__index" aria-hidden="true">03</span>
+          <h2 class="entry__title">Does clutch ability exist in the MLB?</h2>
+          <span class="entry__meta">Feb 2026</span>
+        </header>
+        <div class="entry__main">
+        <div class="entry__body">
+          <p>I parsed 26 seasons of Retrosheet play-by-play (4.7 million plate appearances) and compared hitters with runners in scoring position late in close games against their baseline wOBA. The spread between hitters is no larger than luck alone predicts: one of 531 hitters falls outside the 3σ band with barely more appearances than my threshold, and odd-year clutch numbers say nothing about even-year ones (r = 0.05).</p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>Matplotlib</li></ul>
+          <div class="entry__links">
+            <a class="btn btn--solid" href="mlb-clutch/">Writeup <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/sarthakdass/mlb-clutch" target="_blank" rel="noopener">Source <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <div class="entry__fig v" aria-hidden="true"><svg viewBox="0 0 300 190" role="img" aria-label="A bell curve of hitters&#x27; clutch z-scores with a three-standard-deviation luck band" xmlns="http://www.w3.org/2000/svg"><path class="s" style="opacity:.5" d="M10,150H290"/><path class="fl" style="opacity:.3" d="M10,149.8L14,149.8L18,149.7L22,149.5L26,149.3L30,149.1L34,148.7L38,148.3L42,147.7L46,146.9L50,146.0L54,144.8L58,143.3L62,141.5L66,139.3L70,136.7L74,133.7L78,130.2L82,126.2L86,121.6L90,116.5L94,111.0L98,105.0L102,98.6L106,92.0L110,85.2L114,78.3L118,71.6L122,65.1L126,59.1L130,53.6L134,48.9L138,45.1L142,42.3L146,40.6L150,40.0L154,40.6L158,42.3L162,45.1L166,48.9L170,53.6L174,59.1L178,65.1L182,71.6L186,78.3L190,85.2L194,92.0L198,98.6L202,105.0L206,111.0L210,116.5L214,121.6L218,126.2L222,130.2L226,133.7L230,136.7L234,139.3L238,141.5L242,143.3L246,144.8L250,146.0L254,146.9L258,147.7L262,148.3L266,148.7L270,149.1L274,149.3L278,149.5L282,149.7L286,149.8L290,149.8L290,150L10,150Z"/><path class="s" d="M10,149.8L14,149.8L18,149.7L22,149.5L26,149.3L30,149.1L34,148.7L38,148.3L42,147.7L46,146.9L50,146.0L54,144.8L58,143.3L62,141.5L66,139.3L70,136.7L74,133.7L78,130.2L82,126.2L86,121.6L90,116.5L94,111.0L98,105.0L102,98.6L106,92.0L110,85.2L114,78.3L118,71.6L122,65.1L126,59.1L130,53.6L134,48.9L138,45.1L142,42.3L146,40.6L150,40.0L154,40.6L158,42.3L162,45.1L166,48.9L170,53.6L174,59.1L178,65.1L182,71.6L186,78.3L190,85.2L194,92.0L198,98.6L202,105.0L206,111.0L210,116.5L214,121.6L218,126.2L222,130.2L226,133.7L230,136.7L234,139.3L238,141.5L242,143.3L246,144.8L250,146.0L254,146.9L258,147.7L262,148.3L266,148.7L270,149.1L274,149.3L278,149.5L282,149.7L286,149.8L290,149.8"/><path class="s" style="opacity:.6;stroke-dasharray:3 4" d="M42,30V150M258,30V150"/><circle class="fa" cx="150" cy="150" r="0"/><text x="42" y="168" text-anchor="middle">-3</text><text x="150" y="168" text-anchor="middle">0</text><text x="258" y="168" text-anchor="middle">+3</text></svg></div>
+        </div>
+      </article>
+      <article class="entry entry--card" data-reveal>
+        <header class="entry__top">
+          <span class="entry__index" aria-hidden="true">04</span>
+          <h2 class="entry__title">Does the best team win the championship?</h2>
+          <span class="entry__meta">Jul 2025</span>
+        </header>
+        <div class="entry__main">
+        <div class="entry__body">
+          <p>How often does the strongest team actually win the title? I simulated 40,000 seasons per sport, calibrating the spread of team strength to real league data. The best team wins 59.1% of the time in the Premier League, 45.8% in the NBA, 31.3% in the NFL, 28.3% in the NHL and 25.8% in MLB.</p>
+          <ul class="tags"><li>Python</li><li>NumPy</li><li>pandas</li><li>SciPy</li><li>Matplotlib</li></ul>
+          <div class="entry__links">
+            <a class="btn btn--solid" href="best-team-monte-carlo/">Writeup <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/sarthakdass/best-team-monte-carlo" target="_blank" rel="noopener">Source <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <div class="entry__fig v" aria-hidden="true"><svg viewBox="0 0 300 175" role="img" aria-label="Horizontal bars: share of seasons in which the best team wins the title, by sport" xmlns="http://www.w3.org/2000/svg"><text x="6" y="29">EPL</text><rect class="fa" x="46" y="14" width="190.0" height="22" rx="3"/><text x="242.0" y="29">59.1%</text><text x="6" y="61">NBA</text><rect class="fl" x="46" y="46" width="147.2" height="22" rx="3"/><text x="199.2" y="61">45.8%</text><text x="6" y="93">NFL</text><rect class="fl" x="46" y="78" width="100.6" height="22" rx="3"/><text x="152.6" y="93">31.3%</text><text x="6" y="125">NHL</text><rect class="fl" x="46" y="110" width="91.0" height="22" rx="3"/><text x="143.0" y="125">28.3%</text><text x="6" y="157">MLB</text><rect class="fl" x="46" y="142" width="82.9" height="22" rx="3"/><text x="134.9" y="157">25.8%</text></svg></div>
+        </div>
+      </article>
+      <article class="entry entry--card" data-reveal>
+        <header class="entry__top">
+          <span class="entry__index" aria-hidden="true">05</span>
+          <h2 class="entry__title">Linear Algebra to explain Lionel Messi</h2>
+          <span class="entry__meta">Aug 2024</span>
+        </header>
+        <div class="entry__main">
+        <div class="entry__body">
+          <p>Messi is the GOAT, but can I quantify how much he matters to Argentina’s attack? I built an 11 × 11 threat matrix from StatsBomb event data (2022 World Cup and 2024 Copa América) and ran power iteration on it. Every iterative Argentinian start converges to the same dominant eigenvector, where Messi’s component of 0.213 is near double of his closest teammate.</p>
+          <ul class="tags"><li>Python</li><li>NumPy</li><li>Matplotlib</li><li>StatsBomb</li></ul>
+          <div class="entry__links">
+            <a class="btn btn--solid" href="messi-linear-algebra/">Writeup <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/sarthakdass/messi-linear-algebra" target="_blank" rel="noopener">Source <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <div class="entry__fig v" aria-hidden="true"><svg viewBox="0 0 300 190" role="img" aria-label="Bars of the dominant eigenvector components for Argentina&#x27;s four largest players, Messi highest" xmlns="http://www.w3.org/2000/svg"><path class="s" style="opacity:.5" d="M10,160H290"/><rect class="fa" x="22" y="40.0" width="52" height="120.0" rx="3"/><text x="48.0" y="176" text-anchor="middle">Messi</text><text x="48.0" y="35.0" text-anchor="middle">0.213</text><rect class="fl" x="88" y="87.9" width="52" height="72.1" rx="3"/><text x="114.0" y="176" text-anchor="middle">De Paul</text><text x="114.0" y="82.9" text-anchor="middle">0.128</text><rect class="fl" x="154" y="99.7" width="52" height="60.3" rx="3"/><text x="180.0" y="176" text-anchor="middle">Enzo</text><text x="180.0" y="94.7" text-anchor="middle">0.107</text><rect class="fl" x="220" y="99.7" width="52" height="60.3" rx="3"/><text x="246.0" y="176" text-anchor="middle">Lautaro</text><text x="246.0" y="94.7" text-anchor="middle">0.107</text></svg></div>
+        </div>
+      </article>
+      </section>
+      <section class="block cat-panel" id="panel-visuals" role="tabpanel" aria-labelledby="tab-visuals">
+        <h2 class="block__title block__title--solo">Math visuals</h2>
+      <article class="entry entry--card" data-reveal>
+        <header class="entry__top">
+          <span class="entry__index" aria-hidden="true">01</span>
+          <h2 class="entry__title">Shallow water simulation</h2>
           <span class="entry__meta">Jun 2026</span>
         </header>
         <div class="entry__main">
         <div class="entry__body">
-          <p>Click to drop pebbles in the fluid reservoir canvas</p>
+          <p>Click to drop pebbles in the fluid reservoir canvas.</p>
           <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>Finite differences</li></ul>
           <div class="entry__links">
             <a class="btn btn--solid" href="../projects/shallow-water-simulation.html">Live link <span aria-hidden="true">&rarr;</span></a>
@@ -139,7 +238,7 @@
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">02</span>
-          <h2 class="entry__title">Fourier Visualization</h2>
+          <h2 class="entry__title">Fourier visualization</h2>
           <span class="entry__meta">Dec 2025</span>
         </header>
         <div class="entry__main">
@@ -157,7 +256,7 @@
       <article class="entry entry--card" data-reveal>
         <header class="entry__top">
           <span class="entry__index" aria-hidden="true">03</span>
-          <h2 class="entry__title">Central Limit Theorem Visualization</h2>
+          <h2 class="entry__title">Central Limit Theorem visualization</h2>
           <span class="entry__meta">Jan 2025</span>
         </header>
         <div class="entry__main">
