@@ -900,3 +900,6 @@ html[data-theme="dark"] .cat[aria-selected="true"] { color: #000; }
   .cat { padding: 9px 4px; }
   .cat__name { font-size: 0.82rem; }
 }
+
+/* short note under the category selector */
+.cat-note { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.55; color: var(--text-soft); }
