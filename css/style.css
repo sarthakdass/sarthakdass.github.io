@@ -903,3 +903,25 @@ html[data-theme="dark"] .cat[aria-selected="true"] { color: #000; }
 
 /* short note under the category selector */
 .cat-note { margin: 0 0 18px; font-size: 0.92rem; line-height: 1.55; color: var(--text-soft); }
+
+/* ---------- sliding selector pill + faint hover highlight ---------- */
+.has-slide { position: relative; }
+.pillslide {
+  position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: var(--ink);
+  transition: left 0.3s cubic-bezier(0.45, 0, 0.2, 1), right 0.3s cubic-bezier(0.45, 0, 0.2, 1), top 0.3s cubic-bezier(0.45, 0, 0.2, 1), height 0.3s ease, opacity 0.15s;
+}
+.pillslide.is-on { opacity: 1; }
+.pillslide.is-still { transition: none; }
+.cats .pillslide { background: var(--lilac); }
+html[data-theme="dark"] .wtabs .pillslide, html[data-theme="dark"] .ptabs .pillslide { background: var(--on-dark); }
+.has-slide .wtab, .has-slide .ptab, .has-slide .cat { position: relative; }
+/* the selected pill's own fill is replaced by the sliding highlight */
+.has-slide .wtab.is-on, .has-slide .ptab[aria-selected="true"], .has-slide .cat[aria-selected="true"] { background: transparent !important; border-color: transparent !important; }
+.has-slide .wtab, .has-slide .ptab { transition: border-color 0.2s, background-color 0.2s, color 0.18s ease 0.12s; }
+.has-slide .cat { transition: background-color 0.22s ease, color 0.18s ease 0.12s; }
+/* faint highlight under a hovered pill */
+.sheet button.ptab:hover:not([aria-selected="true"]), .sheet a.wtab:hover:not(.is-on) { background: rgba(143, 155, 255, 0.16); }
+html[data-theme="dark"] .sheet a.wtab:hover:not(.is-on), html[data-theme="dark"] .sheet button.ptab:hover:not([aria-selected="true"]) { background: rgba(143, 155, 255, 0.2); }
+.cat:hover:not([aria-selected="true"]) { background: rgba(143, 155, 255, 0.18); }
+@media (prefers-reduced-motion: reduce) { .pillslide { transition: none; } }

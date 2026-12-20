@@ -198,5 +198,67 @@
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
     show(location.hash.slice(1), false);
   })();
-})();
 
+  /* =====================================================================
+     Sliding selector pill (Writing, Math, Projects, Puzzles).
+     A highlight element glides to the newly chosen pill; the edge nearer
+     the destination leaves first and the far edge follows right after.
+     ===================================================================== */
+  (function () {
+    var GROUPS = [['.wtabs', '.wtab'], ['.ptabs', '.ptab'], ['.cats', '.cat']];
+    var DUR = 300, LAG = 70, reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    GROUPS.forEach(function (g) {
+      Array.prototype.forEach.call(document.querySelectorAll(g[0]), function (box) { init(box, g[1]); });
+    });
+    function init(box, itemSel) {
+      var ind = document.createElement('span');
+      ind.className = 'pillslide'; ind.setAttribute('aria-hidden', 'true');
+      box.insertBefore(ind, box.firstChild); box.classList.add('has-slide');
+      var cur = null;
+      function selected() { return box.querySelector(itemSel + '[aria-selected="true"], ' + itemSel + '.is-on'); }
+      function rectOf(el) {
+        var r = el.getBoundingClientRect(), c = box.getBoundingClientRect();
+        return { l: r.left - c.left - box.clientLeft, r: c.right - r.right - box.clientLeft, t: r.top - c.top - box.clientTop, h: r.height };
+      }
+      function apply(r) { ind.style.left = r.l + 'px'; ind.style.right = r.r + 'px'; ind.style.top = r.t + 'px'; ind.style.height = r.h + 'px'; }
+      function place(animate) {
+        var el = selected();
+        if (!el || !box.offsetWidth) return;
+        var r = rectOf(el);
+        if (animate && cur && !reduce) {
+          var right = r.l > cur.l || (r.l === cur.l && r.r < cur.r);
+          ind.style.transitionDelay = right ? LAG + 'ms, 0ms, 0ms, 0ms' : '0ms, ' + LAG + 'ms, 0ms, 0ms';
+          apply(r);
+        } else {
+          ind.classList.add('is-still'); apply(r); void ind.offsetWidth; ind.classList.remove('is-still');
+        }
+        ind.classList.add('is-on'); cur = r;
+      }
+      place(false);
+      new MutationObserver(function (recs) { if (recs.some(function (m) { return m.target !== ind; })) place(true); }).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
+      if (window.ResizeObserver) new ResizeObserver(function () { place(false); }).observe(box);
+      window.addEventListener('resize', function () { place(false); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+
+      /* Writing tabs are real links: play the slide, then follow the link */
+      if (box.classList.contains('wtabs') && !reduce) {
+        var before = selected();
+        box.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest(itemSel);
+          if (!a || a.tagName !== 'A' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+          if (a === selected()) return;
+          e.preventDefault();
+          var all = box.querySelectorAll(itemSel);
+          Array.prototype.forEach.call(all, function (x) { x.classList.remove('is-on'); x.removeAttribute('aria-current'); });
+          a.classList.add('is-on');
+          setTimeout(function () { location.href = a.href; }, DUR + LAG + 40);
+        });
+        window.addEventListener('pageshow', function (e) {
+          if (!e.persisted || !before) return;
+          Array.prototype.forEach.call(box.querySelectorAll(itemSel), function (x) { x.classList.remove('is-on'); });
+          before.classList.add('is-on'); place(false);
+        });
+      }
+    }
+  })();
+})();
